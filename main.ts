@@ -35,6 +35,9 @@ function validate(text: string): void {
   if (text.trim().length === 0) {
     fail("entry is only white space");
   }
+  if (text !== text.trim()) {
+    fail("entry must not start or end with white space");
+  }
   // One line means one line: no embedded line breaks of either flavour.
   if (text.includes("\n") || text.includes("\r")) {
     fail("entry must be a single line with no line breaks");
